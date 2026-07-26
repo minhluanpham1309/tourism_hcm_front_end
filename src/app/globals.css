@@ -1,11 +1,59 @@
 @import "tailwindcss";
-/* Tailwind v4 không tự đọc tailwind.config.ts — nạp tường minh để các class
-   màu tùy biến (primary-600, ...) trong components hoạt động. */
+/* Tailwind v4 khong tu doc tailwind.config.ts — nap tuong minh de cac class
+   mau tuy bien (primary-600, ...) trong components hoat dong. */
 @config "../../tailwind.config.ts";
 
+/* =========================================================================
+   DESIGN TOKENS
+   Bang mau: Indigo (thuong hieu) tren nen slate trung tinh.
+   Moi gia tri mau dung trong app deu tro ve day — doi 1 cho, doi ca he thong.
+   ========================================================================= */
 :root {
-  --background: #fff7f9;   /* nền hồng phấn rất nhạt, ấm và sáng */
-  --foreground: #1f2937;
+  /* Surfaces */
+  --background: #f6f7fb;      /* nen trang chung, xam rat nhat ngA indigo */
+  --surface: #ffffff;         /* nen the/card */
+  --surface-muted: #f1f3f9;   /* nen phu, o input, khoi thong tin */
+
+  /* Text */
+  --foreground: #0f172a;      /* slate-900 */
+  --text-secondary: #475569;  /* slate-600 */
+  --text-muted: #94a3b8;      /* slate-400 */
+
+  /* Borders */
+  --border: #e2e8f0;          /* slate-200 */
+  --border-strong: #cbd5e1;   /* slate-300 */
+
+  /* Brand — indigo */
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+
+  /* Trang thai */
+  --success: #059669;
+  --warning: #d97706;
+  --danger:  #dc2626;
+  --info:    #0284c7;
+
+  /* Bo goc — thang do duy nhat */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
+
+  /* Do cao (elevation) — bong nhieu lop, tinh te */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 2px 4px rgba(15, 23, 42, 0.04), 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 4px 8px rgba(15, 23, 42, 0.04), 0 20px 40px -16px rgba(15, 23, 42, 0.18);
+  --shadow-brand: 0 8px 24px -10px rgba(79, 70, 229, 0.45);
 }
 
 @theme inline {
@@ -14,118 +62,190 @@
   --font-sans: var(--font-noto-sans), var(--font-inter), system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-noto-sans), var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  /* chữ cơ bản to hơn cho người lớn tuổi */
-  font-size: 17px;
-  line-height: 1.65;
+  -moz-osx-font-smoothing: grayscale;
+  /* Chu co ban to hon mot chut — de doc cho moi lua tuoi */
+  font-size: 16.5px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
 }
 
-/* focus rõ ràng khi điều hướng bằng bàn phím */
+/* Focus ro rang khi dieu huong bang ban phim */
 :focus-visible {
-  outline: 3px solid #f472b6;
+  outline: 2px solid var(--brand-500);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 }
 
-/* ---------- Hero & brand (hồng tươi sáng) ---------- */
-.hero-gradient {
+::selection { background: var(--brand-100); color: var(--brand-900); }
+
+/* =========================================================================
+   BRAND / HERO
+   ========================================================================= */
+.hero-surface {
   background:
-    radial-gradient(1100px 460px at 8% -10%, rgba(255, 255, 255, 0.45), transparent 60%),
-    radial-gradient(900px 420px at 95% 10%, rgba(253, 224, 71, 0.30), transparent 55%),
-    linear-gradient(118deg, #fda4af 0%, #f9a8d4 38%, #fbcfe8 72%, #fed7aa 100%);
+    radial-gradient(900px 380px at 12% -20%, rgba(129, 140, 248, 0.28), transparent 62%),
+    radial-gradient(760px 340px at 88% -10%, rgba(56, 189, 248, 0.22), transparent 58%),
+    linear-gradient(180deg, #f8fafc 0%, var(--background) 100%);
 }
 
-.brand-gradient {
-  background: linear-gradient(120deg, #f472b6, #fb7185);
+/* Luoi mo phia sau hero — tao chieu sau ma khong on */
+.hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(79, 70, 229, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 78%);
+  pointer-events: none;
 }
+
+.brand-gradient { background: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-500) 55%, #0ea5e9 100%); }
 
 .text-brand-gradient {
-  background: linear-gradient(120deg, #ec4899, #fb7185);
+  background: linear-gradient(120deg, var(--brand-700), var(--brand-500) 55%, #0284c7);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* ---------- Surfaces ---------- */
-.glass-effect {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+/* =========================================================================
+   SURFACES
+   ========================================================================= */
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
-.card-soft {
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -12px rgba(15, 23, 42, 0.12);
+.surface-raised {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
 }
 
-.card-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.card-lift:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 2px 4px rgba(15, 23, 42, 0.05),
-    0 18px 36px -14px rgba(244, 114, 182, 0.35);
+.surface-muted {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
 }
 
-/* ---------- Chips (to, dễ bấm cho người lớn tuổi) ---------- */
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+.lift { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-200);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =========================================================================
+   CHIP — nut goi y, muc tieu cham >= 44px
+   ========================================================================= */
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.5rem 1rem;
   border-radius: 9999px;
-  padding: 0.6rem 1.1rem;
-  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.94rem;
   font-weight: 500;
-  border: 1.5px solid #fbcfe8;
-  background: #fff;
-  color: #44403c;
+  text-align: left;
   cursor: pointer;
   transition: all 0.15s ease;
-  text-align: left;
-  min-height: 44px; /* chuẩn touch-target */
+  box-shadow: var(--shadow-xs);
 }
 .chip:hover {
-  border-color: #f472b6;
-  color: #be185d;
-  background: #fdf2f8;
+  border-color: var(--brand-300);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  box-shadow: var(--shadow-sm);
 }
+.chip:active { transform: scale(0.98); }
 
-/* ---------- Animations ---------- */
+/* =========================================================================
+   SKELETON
+   ========================================================================= */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e8ecf4;
+  border-radius: var(--r-sm);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+/* =========================================================================
+   ANIMATIONS
+   ========================================================================= */
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-up { animation: fade-up 0.45s ease both; }
+.animate-fade-up { animation: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-in { animation: fade-in 0.3s ease both; }
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  70%  { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
 }
-.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
 
-/* legacy class names still referenced by old components */
-.vietnamese-text { font-family: var(--font-noto-sans), system-ui, sans-serif; }
-.vietnam-flag-gradient { background: linear-gradient(120deg, #f472b6, #fb7185); }
-.shadow-vietnam { box-shadow: 0 8px 24px -12px rgba(244, 114, 182, 0.35); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
-/* ---------- Scrollbar ---------- */
+/* =========================================================================
+   SCROLLBAR
+   ========================================================================= */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--border-strong);
   border-radius: 9999px;
   border: 2px solid var(--background);
 }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+.chip-sm {
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}

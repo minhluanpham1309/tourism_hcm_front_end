@@ -2,46 +2,41 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Noto_Sans } from 'next/font/google';
 import './globals.css';
 
-// Optimized fonts for Vietnamese
-const inter = Inter({ 
+// Font toi uu cho tieng Viet
+const inter = Inter({
   subsets: ['latin', 'vietnamese'],
   display: 'swap',
-  variable: '--font-inter'
+  variable: '--font-inter',
 });
 
-const notoSans = Noto_Sans({ 
+const notoSans = Noto_Sans({
   subsets: ['latin', 'vietnamese'],
   display: 'swap',
   variable: '--font-noto-sans',
-  weight: ['300', '400', '500', '600', '700']
+  weight: ['300', '400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
-  title: 'Du lịch miền Nam',
-  description: 'Hỏi đáp địa giới hành chính và gợi ý du lịch miền Nam sau sáp nhập 1-7-2025',
-  keywords: ['du lịch', 'miền nam', 'AI', 'gợi ý', 'travel', 'sáp nhập 2025'],
+  title: {
+    default: 'Tìm kiếm và khám phá du lịch Thành phố Hồ Chí Minh',
+    template: '%s · Du lịch Thành phố Hồ Chí Minh',
+  },
+  description:
+    'Tìm kiếm và khám phá du lịch Thành phố Hồ Chí Minh: tra cứu địa giới hành chính sau sáp nhập 01/07/2025 và nhận gợi ý điểm đến bằng câu hỏi tự nhiên hoặc giọng nói.',
+  keywords: ['du lịch', 'Thành phố Hồ Chí Minh', 'TP.HCM', 'địa giới hành chính', 'sáp nhập 2025', 'knowledge graph', 'AI'],
   authors: [{ name: 'RAG Tourism Team' }],
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: '#4f46e5',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className={`${inter.variable} ${notoSans.variable}`}>
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="theme-color" content="#0ea5e9" />
-      </head>
-      <body className={`${notoSans.className} antialiased bg-gradient-to-br from-blue-50 via-white to-green-50 min-h-screen`}>
-        {children}
-      </body>
+      <body className={`${notoSans.className} min-h-screen antialiased`}>{children}</body>
     </html>
   );
 }

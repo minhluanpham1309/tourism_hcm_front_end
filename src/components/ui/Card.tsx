@@ -1,53 +1,76 @@
 import React from 'react';
 
-interface CardProps {
+interface DivProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  className?: string;
 }
 
-export const Card: React.FC<CardProps> = ({ children, className = '' }) => {
+interface CardProps extends DivProps {
+  /** Do noi cua the. `raised` dung cho panel chinh, `flat` cho khoi phu. */
+  elevation?: 'flat' | 'default' | 'raised';
+  interactive?: boolean;
+}
+
+export const Card: React.FC<CardProps> = ({
+  elevation = 'default',
+  interactive = false,
+  children,
+  className = '',
+  ...props
+}) => {
+  const tone =
+    elevation === 'raised' ? 'surface-raised' : elevation === 'flat' ? 'surface-muted' : 'surface';
   return (
-    <div className={`bg-white rounded-lg shadow-md border border-gray-200 ${className}`}>
+    <div
+      className={`${tone} ${interactive ? 'lift' : ''} rounded-2xl ${className}`}
+      {...props}
+    >
       {children}
     </div>
   );
 };
 
-interface CardHeaderProps {
+export const CardHeader: React.FC<DivProps> = ({ children, className = '', ...props }) => (
+  <div className={`px-6 pt-6 pb-4 ${className}`} {...props}>
+    {children}
+  </div>
+);
+
+export const CardContent: React.FC<DivProps> = ({ children, className = '', ...props }) => (
+  <div className={`px-6 pb-6 ${className}`} {...props}>
+    {children}
+  </div>
+);
+
+export const CardFooter: React.FC<DivProps> = ({ children, className = '', ...props }) => (
+  <div className={`px-6 py-4 border-t border-slate-100 ${className}`} {...props}>
+    {children}
+  </div>
+);
+
+interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
   children: React.ReactNode;
-  className?: string;
+  icon?: React.ReactNode;
+  description?: React.ReactNode;
 }
 
-export const CardHeader: React.FC<CardHeaderProps> = ({ children, className = '' }) => {
-  return (
-    <div className={`p-6 pb-4 ${className}`}>
-      {children}
+export const CardTitle: React.FC<CardTitleProps> = ({
+  children,
+  icon,
+  description,
+  className = '',
+  ...props
+}) => (
+  <div className="flex items-start gap-3">
+    {icon && (
+      <span className="brand-gradient mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-[var(--shadow-brand)]">
+        {icon}
+      </span>
+    )}
+    <div className="min-w-0">
+      <h3 className={`text-lg font-bold leading-snug tracking-tight text-slate-900 ${className}`} {...props}>
+        {children}
+      </h3>
+      {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
     </div>
-  );
-};
-
-interface CardContentProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-export const CardContent: React.FC<CardContentProps> = ({ children, className = '' }) => {
-  return (
-    <div className={`p-6 pt-0 ${className}`}>
-      {children}
-    </div>
-  );
-};
-
-interface CardTitleProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-export const CardTitle: React.FC<CardTitleProps> = ({ children, className = '' }) => {
-  return (
-    <h3 className={`text-lg font-semibold text-gray-900 ${className}`}>
-      {children}
-    </h3>
-  );
-};
+  </div>
+);

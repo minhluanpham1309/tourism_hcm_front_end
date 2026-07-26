@@ -1,30 +1,28 @@
 import React from 'react';
-import { Heart, Database, Cpu, Network } from 'lucide-react';
+import { Cpu, Database, Network } from 'lucide-react';
 
-export const Footer: React.FC = () => {
-  return (
-    <footer className="border-t border-slate-200 bg-white/60 mt-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-sm text-slate-500 flex items-center gap-1.5">
-            Made with <Heart className="h-3.5 w-3.5 text-rose-500 fill-rose-500" /> for Vietnam Tourism
-          </p>
+const STACK = [
+  { icon: Network, label: 'Neo4j Knowledge Graph' },
+  { icon: Database, label: 'ChromaDB Vector Search' },
+  { icon: Cpu, label: 'PhoBERT · PhoWhisper' },
+];
 
-          <div className="flex items-center gap-4 text-xs text-slate-400">
-            <span className="flex items-center gap-1">
-              <Network className="h-3.5 w-3.5" /> Neo4j KG
+export const Footer: React.FC = () => (
+  <footer className="mt-20 border-t border-slate-200 bg-white/70">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {STACK.map(({ icon: Icon, label }) => (
+            <span key={label} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+              <Icon className="h-3.5 w-3.5 text-primary-400" />
+              {label}
             </span>
-            <span className="flex items-center gap-1">
-              <Database className="h-3.5 w-3.5" /> ChromaDB
-            </span>
-            <span className="flex items-center gap-1">
-              <Cpu className="h-3.5 w-3.5" /> PhoBERT · PhoWhisper
-            </span>
-          </div>
-
-          <p className="text-xs text-slate-400">© 2026 RAG Tourism Recommender</p>
+          ))}
         </div>
+        <p className="text-xs text-slate-400">
+          © {new Date().getFullYear()} RAG Tourism Recommender · Dữ liệu địa giới sau sáp nhập 01/07/2025
+        </p>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);

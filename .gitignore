@@ -141,3 +141,40 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# ============================================================
+#  Bo sung cho du an nay
+# ============================================================
+
+# --- macOS ---
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# --- IDE / trinh soan thao ---
+.idea/
+.vscode/
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# --- Moi truong ao Python (backend chay rieng, khong thuoc repo frontend) ---
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+
+# --- Tep tam cua he thong tep FUSE (sinh ra khi sua file dang mo) ---
+.fuse_hidden*
+
+# --- Thu muc chua tep cho xoa, khong thuoc ma nguon ---
+_to_delete/
+
+# --- Tep dau ra cuc bo khi thu tinh nang bao cao ---
+/tmp-reports/
+*.local.docx
